@@ -5,21 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <title>PricePilot｜智慧定價助手 — 台灣電商與批發利潤試算工具</title>
-  <meta name="description" content="PricePilot｜智慧定價助手專為台灣電商賣家、批發商、團購主、手作商家及小型零售商打造。採用 Decimal 精準財務引擎、9 大台灣電商通路費率庫、正向/反推利潤計算、批發階梯與 JSON 本機備份，100% Local-First。">
+  <meta name="description" content="PricePilot｜智慧定價助手專為台灣電商賣家、批發商、團購主、手作商家及小型零售商打造。採用 Precision Studio Pro 介面、Decimal 精準財務引擎、9 大台灣電商通路費率庫、正向/反推利潤計算、批發階梯與 Apple 原生 iCloud 跨裝置同步。">
   <link rel="stylesheet" href="../style.css">
   <style>
     .pp-accent { color: #D97706; }
-    @media (prefers-color-scheme: dark) { .pp-accent { color: #F59E0B; } }
-    [data-theme="dark"] .pp-accent { color: #F59E0B; }
+    @media (prefers-color-scheme: dark) { .pp-accent { color: #F5A623; } }
+    [data-theme="dark"] .pp-accent { color: #F5A623; }
     .pp-hero-box {
-      background: linear-gradient(135deg, #141619 0%, #1F2329 100%);
+      background: linear-gradient(135deg, #121417 0%, #1C2026 100%);
       color: #F5F6F8;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 16px;
+      border: 1px solid rgba(245, 166, 35, 0.38);
+      border-radius: 18px;
       padding: 28px;
       margin: 24px 0 36px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
     }
-    .pp-hero-box h2 { color: #F59E0B; margin-top: 0; }
+    .pp-hero-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #F5A623;
+      border: 1px solid rgba(245, 166, 35, 0.45);
+      background: rgba(245, 166, 35, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .pp-hero-box h2 { color: #F5A623; margin-top: 0; }
     .pp-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -33,6 +46,50 @@
       padding: 20px;
     }
     .pp-card h3 { margin-top: 0; font-size: 1.05rem; }
+    .pp-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 18px;
+      margin: 20px 0 36px;
+    }
+    .pp-shot {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .pp-shot img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid rgba(128, 128, 128, 0.22);
+      display: block;
+    }
+    .pp-shot figcaption {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .pp-table-wrap {
+      overflow-x: auto;
+      margin: 18px 0 36px;
+    }
+    .pp-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+    }
+    .pp-table th, .pp-table td {
+      border: 1px solid var(--border-color);
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+    .pp-table th {
+      background: rgba(245, 166, 35, 0.12);
+    }
   </style>
 </head>
 <body>
@@ -75,52 +132,121 @@
           <img src="../assets/pricepilot-icon.png" alt="PricePilot Icon" class="doc-app-icon">
           <strong>PricePilot｜智慧定價助手</strong>
         </div>
-        <h1>台灣電商與批發商的精準定價領航員</h1>
+        <h1>台灣電商與批發商的精密定價工作室</h1>
         <div class="doc-meta">
           <span>版本：iOS 17.0 以上（iPhone 原生 SwiftUI）</span>
-          <span>架構：100% Local-First・SwiftData・Decimal 引擎</span>
-          <span>視覺風格：Industrial Modern（琥珀橙 × 石墨黑 × 鉑金白）</span>
+          <span>架構：Local-First × Decimal 引擎 × 選用 iCloud 私有同步</span>
+          <span>視覺風格：Precision Studio Pro（琥珀橙 × 曜石黑 × 霧銀灰）</span>
         </div>
       </div>
 
       <div class="pp-hero-box">
+        <span class="pp-hero-badge">PRECISION STUDIO PRO v2.1</span>
         <h2>算準每一筆抽成、運費與實賺淨利，拒絕賣越多虧越多</h2>
         <p style="margin-bottom: 12px;">
-          PricePilot 專為台灣電商賣家（蝦皮、momo、PChome 24h、Yahoo、露天、7-ELEVEN 賣貨便、全家好賣+、自建官網／LINE 團購）與批發／手作商家設計。所有金額皆採用 <code>Decimal</code> 精準計算，不依賴浮點數近似值，更不需註冊帳號或上傳商業機密至雲端。
+          PricePilot 專為台灣電商賣家（蝦皮、momo、PChome 24h、Yahoo、露天、7-ELEVEN 賣貨便、全家好賣+、自建官網／LINE 團購）與批發／手作商家設計。所有金額採用 <code>Decimal</code> 精準計算並內建閉環驗證，無帳號、無廣告、無第三方追蹤，並支援 <strong>Apple 原生 iCloud 私有資料庫自動同步</strong>。
         </p>
         <p style="margin-bottom: 0; font-size: 0.92rem; color: #D1D5DB;">
-          本機免費版（Free）可管理最多 5 件商品與完整通路費率設定；升級 Pro（NT$59/月、NT$399/年）或 Lifetime 終身買斷（NT$790）即可解鎖無限商品、全通路比較、批發階梯、促銷模擬與進階利潤分析。
+          Free 免費版即可管理最多 5 件商品、自由編輯通路費率與開啟 iCloud 自動同步；升級 Pro（NT$59/月、NT$399/年）或 Lifetime 終身買斷（NT$790）即可解鎖無限商品、全通路比較、批發階梯、促銷模擬與進階利潤分析。
         </p>
       </div>
 
       <article class="doc-content">
+        <h2>真實 App 介面預覽</h2>
+        <div class="pp-gallery">
+          <figure class="pp-shot">
+            <img src="assets/01_pricing_pilot.png" alt="PricePilot 定價試算工作台">
+            <figcaption>定價工作台 × 精密淨利率刻度</figcaption>
+          </figure>
+          <figure class="pp-shot">
+            <img src="assets/02_channel_compare.png" alt="PricePilot 跨通路利潤比較">
+            <figcaption>9 大通路實賺淨利橫向比較</figcaption>
+          </figure>
+          <figure class="pp-shot">
+            <img src="assets/03_products_catalog.png" alt="PricePilot 商品成本庫">
+            <figcaption>高對比清冊式商品成本庫</figcaption>
+          </figure>
+          <figure class="pp-shot">
+            <img src="assets/04_profit_analytics.png" alt="PricePilot 獲利分析報表">
+            <figcaption>Swift Charts 商品獲利排行</figcaption>
+          </figure>
+          <figure class="pp-shot">
+            <img src="assets/05_channels_settings.png" alt="PricePilot iCloud 同步與通路設定">
+            <figcaption>Apple iCloud 同步與通路費率</figcaption>
+          </figure>
+        </div>
+
         <h2>核心功能亮點</h2>
         <div class="pp-grid">
           <div class="pp-card">
             <h3>1. 正向定價 &amp; 目標利潤反推</h3>
-            <p>輸入進貨成本、包材、人工、運費補貼與稅率，即時試算淨利、毛利率、淨利率、加成率（Markup）與 ROI；也可設定目標淨利率或目標金額，由引擎閉環反推建議售價。</p>
+            <p>輸入進貨、包材、人工、運費補貼與稅率，即時試算淨利、毛利率、淨利率、加成率（Markup）與 ROI；搭配精密刻度尺與數字鍵盤，一秒反推建議售價。</p>
           </div>
           <div class="pp-card">
             <h3>2. 台灣 9 大通路費率庫</h3>
-            <p>內建蝦皮商城/一般賣場、momo、PChome 24h、Yahoo、露天、賣貨便、好賣+ 與自營官網模板，支援成交費、金流費、固定手續費、最低收費與上限封頂設定，且完全可編輯並保留來源與版本紀錄。</p>
+            <p>內建蝦皮商城/一般賣場、momo、PChome 24h、Yahoo、露天、賣貨便、好賣+ 與自營官網模板，支援成交費、金流費、固定手續費、最低與上限封頂設定，Free 版即可編輯。</p>
           </div>
           <div class="pp-card">
-            <h3>3. 跨通路利潤比較 &amp; 促銷模擬</h3>
-            <p>同一件商品在不同通路賣多少才不虧？一鍵對比九大通路淨利排行，並在設定免運、滿額折或幾折促銷前預覽虧損紅線與損益兩平銷量。</p>
+            <h3>3. 跨通路比較 &amp; 促銷紅線模擬</h3>
+            <p>一鍵對比九大通路實賺淨利排行；發動折扣、折價券或免運補貼前先模擬損益兩平銷量與虧損紅線，守住每一筆利潤。</p>
           </div>
           <div class="pp-card">
-            <h3>4. 批發階梯定價 &amp; Swift Charts</h3>
-            <p>為團購主與批發客建立多段起批量（MOQ）階梯報價單並一鍵複製純文字報價；搭配原生 Swift Charts 圖表檢視毛利結構與商品獲利排行。</p>
+            <h3>4. 批發階梯報價 &amp; iCloud 跨裝置同步</h3>
+            <p>建立多段起批量（MOQ）批發階梯並一鍵複製買家專屬純文字報價單（不外洩內部成本）；並可透過 Apple 原生 iCloud 私有資料庫於多台裝置間自動接續資料。</p>
           </div>
         </div>
 
-        <h2>透明方案與授權</h2>
-        <ul>
-          <li><strong>Free 免費版</strong>：最多管理 5 件商品、可自由編輯 9 大通路費率、正向／反推核心試算、完整本機 JSON 備份與還原。</li>
-          <li><strong>PricePilot Pro 月訂閱</strong>：NT$59／月（透過 Apple App Store 自動續訂，實際價格以裝置顯示為準）。</li>
-          <li><strong>PricePilot Pro 年訂閱（推薦）</strong>：NT$399／年，相當於每月約 NT$33。</li>
-          <li><strong>PricePilot Lifetime 終身買斷</strong>：NT$790 一次付清，永久解鎖所有現有 Pro 功能。</li>
-        </ul>
+        <h2>會員方案與權益對照</h2>
+        <div class="pp-table-wrap">
+          <table class="pp-table">
+            <thead>
+              <tr>
+                <th>功能與權益</th>
+                <th>Free 免費版</th>
+                <th>Pro 月訂閱 (NT$59/月)</th>
+                <th>Pro 年訂閱 (NT$399/年・推薦)</th>
+                <th>Lifetime 終身買斷 (NT$790)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>商品成本庫數量</td>
+                <td>最多 5 件</td>
+                <td>無限商品</td>
+                <td>無限商品</td>
+                <td>無限商品</td>
+              </tr>
+              <tr>
+                <td>台灣 9 大通路費率編輯</td>
+                <td>開放（依方案可用通路）</td>
+                <td>全部 9 通路</td>
+                <td>全部 9 通路</td>
+                <td>全部 9 通路</td>
+              </tr>
+              <tr>
+                <td>跨通路比較</td>
+                <td>最多 2 通路</td>
+                <td>全部 9 通路</td>
+                <td>全部 9 通路</td>
+                <td>全部 9 通路</td>
+              </tr>
+              <tr>
+                <td>促銷模擬・批發報價・進階分析</td>
+                <td>基礎試算（≤2 批發階梯）</td>
+                <td>完整解鎖</td>
+                <td>完整解鎖</td>
+                <td>完整解鎖</td>
+              </tr>
+              <tr>
+                <td>Apple 原生 iCloud 跨裝置同步</td>
+                <td>完整支援</td>
+                <td>完整支援</td>
+                <td>完整支援</td>
+                <td>完整支援</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <h2>相關文件與支援</h2>
         <ul>

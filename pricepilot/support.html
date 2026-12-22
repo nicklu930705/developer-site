@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <title>PricePilot｜智慧定價助手 — 技術支援與常見問題 (Support &amp; FAQ)</title>
-  <meta name="description" content="PricePilot｜智慧定價助手官方技術支援中心。提供正向/反推利潤試算、台灣 9 大通路費率編輯、批發階梯、JSON 備份還原與 Pro/Lifetime 恢復購買指南。">
+  <meta name="description" content="PricePilot｜智慧定價助手官方技術支援中心。提供正向/反推利潤試算、台灣 9 大通路費率編輯、批發階梯、Apple 原生 iCloud 跨裝置同步與 Pro/Lifetime 恢復購買指南。">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -52,6 +52,7 @@
         </div>
         <h1>客戶服務與技術支援中心</h1>
         <div class="doc-meta">
+          <span>最後更新：2026 年 12 月 21 日</span>
           <span>支援系統：iOS 17.0 以上（iPhone）</span>
           <span>客服信箱：NickLu930705@gmail.com</span>
         </div>
@@ -62,7 +63,7 @@
 
         <h3>Q1：預設通路費率跟我的實際賣場費率不一樣怎麼辦？</h3>
         <p>
-          請前往底部第 4 分頁「設定與通路」，點選任一通路即可自由編輯成交費率、金流費率、固定手續費、最低／最高收費上限與個人備註。所有費率編輯功能在 Free 免費版即完整開放，並會保留來源與最後確認版本資訊。
+          請前往底部第 3 分頁「通路設定」，點選任一可用通路即可自由編輯成交費率、金流費率、固定手續費、最低／最高收費上限與個人備註。費率編輯功能在 Free 免費版即開放使用，並會保留來源與最後確認版本資訊。
         </p>
 
         <h3>Q2：為什麼「毛利率」、「淨利率」和「加成率 (Markup)」數值不同？</h3>
@@ -75,24 +76,33 @@
           <li><strong>加成率 (Markup)</strong>：淨利 ÷ 商品成本（常用於批發報價加價幅度）</li>
         </ul>
 
-        <h3>Q3：換新手機或重新安裝 App 時，如何轉移商品與費率資料？</h3>
+        <h3>Q3：換新手機或跨裝置（例如 iPhone 與 iPad）時，如何同步商品與費率資料？</h3>
         <p>
-          由於 PricePilot 採 100% 本機儲存且不上傳雲端，請在舊手機進入「設定與通路 &gt; JSON 備份與還原」，點擊「匯出 JSON 備份」並儲存至 iCloud 雲碟或 AirDrop 傳送至新手機；接著在新手機同一頁面選擇「匯入還原」，即可選擇「智慧合併」或「完整覆蓋還原」。
+          PricePilot 支援 <strong>Apple 原生 iCloud 跨裝置自動同步</strong>（Free、Pro 與 Lifetime 全方案皆可使用）。請確認兩台裝置已登入同一個 Apple ID 並開啟系統 iCloud 權限，接著在 PricePilot「通路設定」頂端的「iCloud 同步」卡片開啟開關，您的商品成本庫、通路費率、批發階梯與定價紀錄便會透過 Apple CloudKit 私有資料庫自動同步。
         </p>
 
-        <h3>Q4：購買 Pro 訂閱或 Lifetime 後，換裝置或重裝沒有顯示會員資格？</h3>
+        <h3>Q4：什麼是「iCloud 同步」與 App 內部的「遷移安全備份」？兩者有何不同？</h3>
         <p>
-          請確認您的 iPhone 已登入當初購買時使用的同一個 Apple ID，接著進入 PricePilot 的會員中心（或付費牆底部），點擊「恢復購買 (Restore Purchases)」，系統會透過 StoreKit 2 重新向 Apple 同步您的有效交易憑證。
+          PricePilot 已移除過去需手動操作的本機 JSON 匯出／匯入介面，改由系統提供兩層保護：
+        </p>
+        <ul>
+          <li><strong>iCloud 跨裝置同步</strong>：由您在「通路設定」自主開關，負責將您的商品與費率同步到您同一 Apple ID 下的其他裝置。</li>
+          <li><strong>內部遷移安全備份</strong>：為 App 進行資料庫版本升級前於裝置沙盒內自動建立的本機保護快照，僅用於異常發生時的自動復原，無須手動管理。</li>
+        </ul>
+
+        <h3>Q5：購買 Pro 訂閱或 Lifetime 後，換裝置或重裝沒有顯示會員資格？</h3>
+        <p>
+          請確認您的 iPhone 已登入當初購買時使用的同一個 Apple ID，接著前往「通路設定」點擊「升級 Pro／管理方案」開啟會員方案頁面，並點擊底部的「恢復購買 (Restore Purchases)」，系統會透過 StoreKit 2 重新向 Apple 同步您的有效交易憑證。
         </p>
 
-        <h3>Q5：訂閱過期降級為 Free 版後，原本建立的商品會不見嗎？</h3>
+        <h3>Q6：訂閱過期降級為 Free 版後，原本建立的商品會不見嗎？</h3>
         <p>
-          不會。您的所有商品、批發階梯與通路費率資料都會 100% 完整保留於本機。Free 版僅限制商品總數超過 5 件時無法再新增商品，既有資料仍可查看與匯出備份。
+          不會。您的所有商品、批發階梯與通路費率資料都會 100% 完整保留。Free 版僅限制商品總數達 5 件以上時無法再新增商品，既有資料仍可查看與透過 iCloud 同步。
         </p>
 
         <h2>聯絡我們</h2>
         <p>
-          如果您發現計算誤差、系統異常或有新平台費率模板建議，歡迎來信至：<a href="mailto:NickLu930705@gmail.com">NickLu930705@gmail.com</a>（通常於 1–2 個工作日內回覆）。
+          如果您發現計算誤差、iCloud 同步狀態異常或有新平台費率模板建議，歡迎來信至：<a href="mailto:NickLu930705@gmail.com">NickLu930705@gmail.com</a>（通常於 1–2 個工作日內回覆）。
         </p>
       </article>
 

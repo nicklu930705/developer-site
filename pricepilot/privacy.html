@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <title>PricePilot｜智慧定價助手 — 隱私權政策 (Privacy Policy)</title>
-  <meta name="description" content="PricePilot｜智慧定價助手官方隱私權政策。完整說明 100% Local-First SwiftData 本機儲存、不收集個人資料（Data Not Collected）、無帳號、無後端、無 AI、無廣告追蹤，以及 StoreKit 2 購買驗證原則。">
+  <meta name="description" content="PricePilot｜智慧定價助手官方隱私權政策。完整說明 Local-First SwiftData 本機儲存、選用 Apple iCloud (CloudKit Private Database) 私有同步、不收集個人資料（Data Not Collected）、無帳號、無自有後端、無 AI、無廣告追蹤與 StoreKit 2 驗證原則。">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -52,20 +52,20 @@
         </div>
         <h1>隱私權政策 (Privacy Policy)</h1>
         <div class="doc-meta">
-          <span>最後修訂日期：2026 年 12 月 18 日</span>
+          <span>最後修訂日期：2026 年 12 月 21 日</span>
           <span>適用版本：PricePilot 1.0 以上（iOS 17+）</span>
           <span>開發者：LU TSE-HSIEN (Nick Lu)</span>
         </div>
       </div>
 
       <div class="doc-callout">
-        <strong>核心隱私承諾（Data Not Collected）：您的商品成本、定價與毛利資料 100% 僅留在您的 iPhone 本機。</strong><br>
-        PricePilot 採完全 Local-First 架構，無帳號登入系統、無自有後端伺服器、無 AI 雲端推論、無廣告、亦不內嵌任何第三方分析或行為追蹤 SDK。
+        <strong>核心隱私承諾（Data Not Collected）：開發者不蒐集、無法讀取亦不存取您的任何商業定價資料。</strong><br>
+        PricePilot 採 Local-First 架構，無需註冊帳號、無自有後端伺服器、無 AI 雲端推論、無廣告、亦不內嵌任何第三方分析或行為追蹤 SDK。您可自由選擇僅於裝置本機儲存，或開啟 <strong>Apple 原生 iCloud（CloudKit Private Database）</strong> 於您自己的 Apple ID 裝置間加密同步。
       </div>
 
       <article class="doc-content">
-        <h2>1. App 處理與儲存之本機資料</h2>
-        <p>當您使用 PricePilot 進行商品成本管理與售價試算時，您輸入的所有商業資料皆僅儲存在您 iPhone 裝置內的 iOS 沙盒 <strong>SwiftData</strong> 本機資料庫中，包含：</p>
+        <h2>1. App 處理與儲存之商業資料</h2>
+        <p>當您使用 PricePilot 進行商品成本管理與售價試算時，您輸入的所有商業資料預設皆儲存於您裝置內的 iOS 沙盒 <strong>SwiftData</strong> 本機資料庫中，包含：</p>
         <ul>
           <li>商品名稱、SKU 編碼、分類、備註與建立／更新時間</li>
           <li>進貨成本、包材費用、人工成本、運費補貼、稅率與其他固定／比例雜支</li>
@@ -73,33 +73,44 @@
           <li>批發階梯起批量與折扣設定、促銷試算條件與歷史試算紀錄</li>
         </ul>
         <p>
-          <strong>【商業機密保護保證】</strong>：我們深知進貨成本與定價結構屬於賣家的核心商業機密。PricePilot 不會將您的任何商品、成本或通路費率資料上傳至開發者伺服器或第三方雲端服務，開發者無法也永遠不會查閱、收集或販售您的商業數據。
+          <strong>【商業機密保護保證】</strong>：我們深知進貨成本與定價結構屬於賣家的核心商業機密。PricePilot 沒有開發者後端伺服器，開發者永遠無法查看、收集、備份或販售您的任何商品與利潤數據。
         </p>
 
-        <h2>2. 不請求之系統權限與零追蹤承諾</h2>
+        <h2>2. 選用之 Apple iCloud 跨裝置同步（CloudKit 私有資料庫）</h2>
+        <p>PricePilot 支援由您主動開關的 <strong>iCloud 自動同步</strong> 功能（Free、Pro 與 Lifetime 用戶皆可使用）：</p>
         <ul>
-          <li>不要求註冊會員或登入 Apple / Email 帳號。</li>
-          <li>不請求位置（GPS）、聯絡人、相機、麥克風、行事曆、照片圖庫存取權限。</li>
-          <li>不包含任何第三方廣告聯播網（AdMob 等）或行為分析 SDK（Firebase Analytics、Mixpanel 等）。</li>
-          <li>無 AI 聊天或遠端 API 呼叫，離線或飛航模式下所有計算與資料庫功能皆可正常運作。</li>
+          <li><strong>儲存位置與加密隔離</strong>：當您於「通路設定」開啟 iCloud 同步並確認授權後，您的商品成本庫、通路費率、批發階梯與定價紀錄將透過 Apple 原生 <strong>CloudKit Private Database（私有資料庫）</strong>（容器識別碼：<code>iCloud.com.nicklu.pricepilot</code>）在登入相同 Apple ID 的裝置間自動加密同步。該私有資料庫受您的 Apple ID 權限保護，開發者無法存取或讀取其中的任何內容。</li>
+          <li><strong>帳號切換隔離</strong>：PricePilot 會透過 Apple 官方 <code>CKContainer</code> 帳號識別機制進行帳號比對；若偵測到裝置切換了不同的 Apple ID，系統會立即暫停同步並請求您確認，避免將前一個帳號的商業資料自動上傳至新帳號。</li>
+          <li><strong>離線與關閉同步保護</strong>：未登入 iCloud、關閉同步開關或處於飛航模式時，所有試算與本機資料庫功能仍可正常運作；關閉同步絕不會刪除任何既有本機資料。</li>
+          <li><strong>會員權益獨立性</strong>：iCloud 僅同步您的定價與商品資料，絕不會經由 iCloud 儲存或決定您的 Pro／Lifetime 會員購買權益。</li>
         </ul>
 
-        <h2>3. Apple 內購與訂閱驗證（StoreKit 2）</h2>
+        <h2>3. 區分「iCloud 同步」與「內部資料庫遷移安全備份」</h2>
+        <p>為避免混淆，PricePilot 已移除設定頁的手動 JSON 匯出／匯入／覆蓋還原操作介面，並明確區分以下兩種資料保護機制：</p>
+        <ul>
+          <li><strong>iCloud 跨裝置自動同步（使用者可開關）</strong>：用於在您自己的 iPhone、iPad 等裝置之間持續同步最新商品與費率資料。</li>
+          <li><strong>App 內部遷移前安全備份（僅限裝置本機沙盒）</strong>：當 App 進行資料庫版本升級或遷移前，系統會自動於您的裝置本機沙盒內建立內部安全快照，僅作為資料庫異常或遷移失敗時的本機復原用途；該內部檔案不會上傳至開發者伺服器，亦不會分享給任何第三方。</li>
+        </ul>
+
+        <h2>4. 不請求之系統權限與零追蹤承諾</h2>
+        <ul>
+          <li>不要求註冊會員或登入 Email／第三方社群帳號。</li>
+          <li>不請求位置（GPS）、聯絡人、相機、麥克風、行事曆或照片圖庫存取權限。</li>
+          <li>不包含任何第三方廣告聯播網或行為分析 SDK（無 <code>NSPrivacyTracking</code>）。</li>
+          <li>無 AI 雲端推論，離線或飛航模式下所有核心試算與本機資料庫皆可完整使用。</li>
+        </ul>
+
+        <h2>5. Apple 內購與訂閱驗證（StoreKit 2）</h2>
         <p>
           當您選購 PricePilot Pro（月訂閱／年訂閱）、Lifetime 終身買斷或點擊「恢復購買」時，所有付款、發票、續訂管理與退款申請皆由 <strong>Apple App Store</strong> 官方系統透過 <strong>StoreKit 2</strong> 在裝置端直接進行簽章驗證。開發者不會取得您的信用卡號、帳單地址或 Apple ID 密碼。
         </p>
 
-        <h2>4. 本機 JSON 備份與檔案匯出</h2>
+        <h2>6. 資料刪除方式</h2>
         <p>
-          PricePilot 提供免費的完整 JSON 備份與還原功能。備份檔案是由您主動觸發並透過 iOS 系統檔案分享器（Share Sheet / 檔案 App）儲存至您指定的位置（例如本機「我的 iPhone」、iCloud 雲碟或 AirDrop）。該檔案之保管責任與隱私保護依您選擇的儲存空間或 Apple iCloud 條款為準，開發者不會經手該備份檔。
+          您可隨時在 App 內刪除單筆商品；若開啟了 iCloud 同步，刪除操作亦會同步至您同一 Apple ID 的其他裝置。若要清除本機資料，將 PricePilot App 從裝置移除即可由 iOS 系統清除本機沙盒內 SwiftData 資料庫；若要管理或清除 iCloud 私有儲存空間資料，亦可前往 iOS「設定 &gt; Apple ID &gt; iCloud」進行管理。
         </p>
 
-        <h2>5. 資料刪除方式</h2>
-        <p>
-          您可隨時在 App 內刪除單筆商品或透過 JSON 覆蓋還原重設資料；若將 PricePilot App 從裝置移除，iOS 系統會同步清除沙盒內所有本機 SwiftData 資料庫內容。
-        </p>
-
-        <h2>6. 聯絡開發者</h2>
+        <h2>7. 聯絡開發者</h2>
         <p>
           若您對本隱私權政策有任何疑問，請來信至：<a href="mailto:NickLu930705@gmail.com">NickLu930705@gmail.com</a>。
         </p>
